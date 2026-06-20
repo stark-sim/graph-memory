@@ -1,0 +1,5 @@
+.DS_Store
+*.db
+*.db-journal
+graph-memory/
+node_modules/
