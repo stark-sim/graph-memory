@@ -222,6 +222,49 @@ Edges carry the reasoning. Always set a `weight` (0.0–1.0) when the strength o
 | `ADAPTS_FROM` | A → B | Cross-project reuse |
 | `BLOCKS` | A → B | A blocks B |
 | `RELATES_TO` | A → B | Generic association |
+| `GOVERNS` | rule/preference → work | A principle, preference, or methodology node governed the production of this decision/task (use it to link each application of a working rule back to the rule) |
+
+---
+
+## Pre-Action Motivation Analysis (动机剖析)
+
+Before starting any non-trivial work item — feature, fix, refactor, research, **not only optimizations** — answer six questions. Record the answers in the `decision`/`task` node's `content` (for trivial one-liners, the commit message is enough).
+
+### The Six Questions
+
+1. **What problem** — what gap or pain does this work address?
+2. **Current state** — what does the code/system look like today, and why is it insufficient?
+3. **End state** — what does "done" look like, and how is it verified?
+4. **How others solve it** — how does the ecosystem (frameworks, peers, prior art) solve the same or a similar problem? Can their mechanism be reused directly?
+5. **Our approach** — the concrete plan for this project.
+6. **Why ours** — how does our approach differ from Q4's ready-made option, and why is the difference necessary?
+
+### Sacrifice extension (optimization / subtraction work)
+
+When the work **discards existing behavior** in exchange for speed, memory, or simplicity, append four more questions before implementing:
+
+1. Why does the default exist — what problem does the current approach solve?
+2. What is sacrificed — which capability, guarantee, or contract is discarded?
+3. What does the sacrificed thing do — its purpose in the general case?
+4. What does that mean for this project — is the sacrifice acceptable here specifically?
+
+End with a verdict: **implement / defer / reject**. Never treat "faster / less memory / simpler" as an unqualified win — every optimization discards something. If rejected, still record the analysis (as a `decision` node with the rejection rationale) so the same idea is not re-proposed six months later.
+
+### Mapping the analysis onto the graph
+
+This is where the methodology lives — the graph is not just storage, it is the reasoning structure:
+
+| Analysis output | Graph representation |
+|-----------------|----------------------|
+| The work item | `task` node (layer `active`) |
+| The six-question write-up | `decision` node; `content` follows the six-question structure, `PART_OF` → the task |
+| Q4 "how others solve it" | `belief` nodes with `confidence` and `BASED_ON` → evidence; when the ecosystem changes, revise via `SUPERSEDES`, never silent overwrite |
+| Dependencies uncovered | `DEPENDS_ON` / `BLOCKS` edges — work-item ordering lives in edges, not in prose |
+| Sequencing conclusions ("A before B") | `LEADS_TO` edges |
+| The methodology rule itself | one `preference` node; each application links back via `GOVERNS` |
+| Value assessment of the practice | a `belief` node that applications `SUPPORTS`/`CONTRADICTS` over time |
+
+Analyzing before acting routinely pays off twice: it exposes **ordering errors** (a dependency found in Q5/Q6 flips the planned sequence) and **ready-made wheels** (Q4 finds an existing mechanism, shrinking the work). Skip the full write-up only for trivial changes; answer the questions inline instead.
 
 ---
 
