@@ -15,7 +15,17 @@ This skill upgrades the classic "Memory Bank" pattern into a structured, evidenc
 
 ## Installation
 
-### For Kimi Code / Claude Code / Cursor / Windsurf / etc.
+### Via `npx skills` (recommended)
+
+Works with Claude Code, Cursor, Codex, Kimi Code, and any agent that supports the open `SKILL.md` format:
+
+```bash
+npx skills add stark-sim/graph-memory
+```
+
+Add `-g` for a global install available to every project on this machine.
+
+### Manual
 
 1. Clone or download this repository.
 2. Place the contents into your project's skill directory or agent skill path.
