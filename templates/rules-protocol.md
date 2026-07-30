@@ -19,17 +19,23 @@ Memories are beliefs with confidence. Evidence supports or contradicts beliefs. 
 
 ## During Work
 
-1. Capture significant decisions, tasks, lessons, and preferences as nodes in `graph.db`.
-2. Capture important observations as `evidence` nodes and link them to beliefs/claims/decisions:
+1. Before non-trivial work, use `motivation-analysis`.
+2. Before implementation, persist its result as an active `task` plus a
+   `decision PART_OF task`; link the methodology as
+   `preference GOVERNS decision` and verify the rows exist.
+3. After each independently verified task node and relevant Git commit, create
+   an `evidence` node whose `source` identifies the commit or deployed revision.
+   Link it to the task or decision, update status, and export the views before
+   moving to the next node.
+4. Capture other important observations as `evidence` nodes and link them to beliefs/claims/decisions:
    - Strong agreement → `CONFIRMS` or `SUPPORTS`
    - Disagreement → `CONTRADICTS` or `REFUTES`
    - Raises doubt → `QUESTIONS`
-3. When new evidence conflicts with an existing belief:
+5. When new evidence conflicts with an existing belief:
    - Recompute confidence from cumulative evidence weights.
    - If confidence drops significantly, mark the belief `questioned` or create a `revision`.
    - If the belief is overturned, create a new belief with a `SUPERSEDES` edge and mark the old one `rejected`.
-4. Prefer marking old nodes as `superseded` with a `REPLACED_BY` edge rather than deleting them.
-5. Regenerate markdown export views after meaningful updates.
+6. Prefer marking old nodes as `superseded` with a `REPLACED_BY` edge rather than deleting them.
 
 ## Memory Commands
 
@@ -46,6 +52,7 @@ When the user says any of these, invoke the `graph-memory` skill:
 - NEVER write secrets (API keys, tokens, passwords) to memory files or `graph.db`.
 - Keep `blueprint.md` concise; update it only when project scope changes.
 - Treat `belief`, `hypothesis`, and `claim` nodes as provisional; update confidence when evidence changes.
-- Every `evidence` node must link to at least one belief, claim, or decision.
+- Every `evidence` node must link to at least one task, belief, claim, or decision.
+- `GOVERNS` points from a `preference` to the `decision` or `task` it governs.
 - When strong evidence contradicts a belief, create a `revision` or `SUPERSEDES` relationship.
 - Use date stamps and source attribution for progress entries.

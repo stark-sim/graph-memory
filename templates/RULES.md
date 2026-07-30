@@ -83,6 +83,7 @@ Use these types consistently:
 - `ADAPTS_FROM` — cross-project reuse
 - `BLOCKS` — blocker relationship
 - `RELATES_TO` — generic association
+- `GOVERNS` — methodology `preference` governs a `decision` or `task`
 
 ## Belief Confidence Scoring
 
@@ -111,3 +112,8 @@ Guidelines:
 7. Regenerate markdown export views after meaningful changes.
 8. Run prune/consolidate when the database grows large or stale.
 9. Run Bayesian consolidation periodically to recompute belief confidence from evidence.
+10. Before non-trivial implementation, persist the `motivation-analysis`
+    result as `decision PART_OF task` and link
+    `preference GOVERNS decision`.
+11. After each independently verified task node and relevant Git commit, add
+    linked evidence with the commit or deployed revision as `source`.

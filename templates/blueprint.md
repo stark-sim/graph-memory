@@ -39,4 +39,4 @@
 
 ---
 
-*For detailed memory, query `memory-bank/graph.db` or read the exported views in this directory.*
+*For detailed memory, query `graph-memory/graph.db` or read the exported views in this directory.*

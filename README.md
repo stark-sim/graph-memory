@@ -12,6 +12,8 @@ This skill upgrades the classic "Memory Bank" pattern into a structured, evidenc
 - **Human-readable blueprint**: `graph-memory/blueprint.md` remains the curated project narrative.
 - **Markdown export views**: `active.md`, `progress.md`, `systemPatterns.md`, etc. are generated from the graph.
 - **Cross-project learning**: Reusable patterns can be shared across projects via a `global` namespace.
+- **Motivation handoff**: The companion `motivation-analysis` skill decides why
+  work should happen; Graph Memory persists the result and later commit evidence.
 
 ## Installation
 
@@ -20,10 +22,16 @@ This skill upgrades the classic "Memory Bank" pattern into a structured, evidenc
 Works with Claude Code, Cursor, Codex, Kimi Code, and any agent that supports the open `SKILL.md` format:
 
 ```bash
-npx skills add stark-sim/graph-memory
+npx skills add stark-sim/graph-memory --full-depth
 ```
 
-Add `-g` for a global install available to every project on this machine.
+`--full-depth` discovers both `graph-memory` and `motivation-analysis`. Add `-g`
+for a global install, or select them explicitly:
+
+```bash
+npx skills add stark-sim/graph-memory --full-depth \
+  --skill graph-memory motivation-analysis -g -a codex -y
+```
 
 ### Manual
 
@@ -52,6 +60,12 @@ The agent will:
 graph-memory/
 ├── README.md              # This file
 ├── SKILL.md               # Skill definition and workflows
+├── skills/
+│   └── motivation-analysis/
+│       └── SKILL.md       # Independent pre-action reasoning skill
+├── references/
+│   ├── schema.sql         # Canonical SQLite schema
+│   └── maintenance.md     # Export, integrity, prune, and migration details
 ├── templates/
 │   ├── RULES.md           # Immutable memory system rules
 │   ├── rules-protocol.md  # Protocol to inject into agent rules files
@@ -72,6 +86,16 @@ project-root/
 ```
 
 ## Core Concepts
+
+### Work Lifecycle
+
+For non-trivial work:
+
+1. `motivation-analysis` produces a verdict and acceptance criteria.
+2. Graph Memory persists `task`, `decision`, and their governing/dependency edges.
+3. Implementation proceeds only after the graph write is verified.
+4. Verification and the relevant Git commit become linked `evidence` before
+   the next task node starts.
 
 ### Node Types
 
